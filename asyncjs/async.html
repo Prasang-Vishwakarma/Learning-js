@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  Async based project</title>
+</head>
+<body>
+    <h1>Hello Prasang Vishwakarma</h1>
+    <button id="stop" style="width: 100px; color:aliceblue; background-color: blue;">Stop</button>
+</body>
+<script>
+     setTimeout(function(){
+        console.log("Prasang vishwakarma");
+     },1000) // 1000 as a milisecond = 1 second ** setTimeout is print one time after  1 second.or based on your time  
+
+
+     setInterval(function(){
+        console.log("hi i am Prasang vishwakarma")
+     },50000)   // setInterval method is print the value after five-five minute repeated or based on your given time
+
+
+     const hiPrasang = function() {
+        console.log("Hi prasang");
+     }
+      setTimeout(hiPrasang,2000);
+
+
+    // const changeText = function(){
+    //  document.querySelector('h1').innerHTML="mai hu prasang "
+    // }
+
+    //   const changeMe = setTimeout(changeText , 2000);
+    //   document.querySelector('#stop').addEventListener('click',function(){
+    //     clearTimeout(changeMe)
+    //     console.log("STOPPED");
+    //   })
+     
+
+</script>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Html Event </title>
+</head>
+
+<body style="background-color: black; color: aliceblue;">
+
+        <ul id="images">
+                <h2>Learning Event Image collection</h2>
+                <li> <img width="200px" height="100px" id="photoshop"
+                                src="https://images.pexels.com/photos/34178209/pexels-photo-34178209.jpeg"
+                                alt="photoshop"> </li>
+                <li> <img width="200px" height="100px" id="japan"
+                                src="https://images.pexels.com/photos/32742909/pexels-photo-32742909.jpeg" alt=""></li>
+                <li><img width="200px" height="100px" id="river"
+                                src="https://images.pexels.com/photos/34335702/pexels-photo-34335702.jpeg" alt=""></li>
+                <li> <img width="200px" height="100px" id="owl"
+                                src="https://images.pexels.com/photos/33857610/pexels-photo-33857610.jpeg" alt=""></li>
+                <li><img width="200px" height="100px" id="car"
+                                src="https://images.pexels.com/photos/34315536/pexels-photo-34315536.jpeg" alt=""></li>
+
+                <li><a style="color: white; text-decoration: none;" href="https://www.wikipedia.org/"
+                                id="wikipedia">wikipedia</a></li>
+        </ul>
+        <script>
+                // document.getElementById('river').onclick=function(){
+                //          alert('Welcome to Banglore')
+                // }      
+
+                //attachEvent()
+                // jQuery - On
+                // type , timestamp , defoultPrevented , 
+                // target,toElement , srcElement , currentTarget ,
+                //  clientX , clientY , screenX, screenY
+                // altKey , ctrlKey , shiftKey , keyCode
+
+                // document.getElementById('river').addEventListener('click', function (e) {
+                //     console.log(e);
+                //     alert('Welcome in banglore again')
+
+                // })
+
+                // document.getElementById('images').addEventListener('click',function(e){  // true is capturing mode  // and false is bubbling mode
+                //     console.log("clicked inside the ul");
+                //     },false)
+
+                // document.getElementById('river').addEventListener('click',function(e){
+                //     console.log("River clicked ");
+                //      e.stopPropagation( ) //stope bubbleing
+                //     },false)
+
+                // document.getElementById('wikipedia').addEventListener('click', function(e){
+                //         console.log("wikipedia click")
+                //         e.preventDefault()
+                //         e.stopPropagation()
+                //     },false)
+
+                // document.querySelector('#images').addEventListener('click', function(e){
+                //         console.log(e.target.parentNode);
+                //         let removeIt = e.target.parentNode
+                //         removeIt.remove()
+
+
+
+                // })
+                //   removeIt.parentNode.removeChild(removeIt)
+
+
+                document.addEventListener("click", function (event) {
+                        console.log(event); // event object with all these properties
+                });
+
+                document.addEventListener("click", function (event) {
+                        console.log("Event Type:", event.type);
+                        console.log("Clicked Element:", event.target.tagName);
+                        console.log("Mouse Position:", event.clientX, event.clientY);
+                        console.log("Alt Key Pressed:", event.altKey);
+                });
+        </script>
+</body>
+</html>

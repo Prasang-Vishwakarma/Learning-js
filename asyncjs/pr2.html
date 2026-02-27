@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paradise Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+  :root {
+      --bg: #f4f7fb;
+      --primary-1: #2b5876;
+      --primary-2: #4e4376;
+      --accent: #e79b22;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --glass: rgba(255, 255, 255, 0.6);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, Segoe UI, Roboto, Arial;
+      background: linear-gradient(180deg, #eef4fa 0%, var(--bg) 100%);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.4;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+      color: white;
+      padding: 10px 20px;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.14)
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700
+    }
+
+    .brand .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fff8ec, #ffd9a8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-2);
+      font-weight: 800
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      margin: 0;
+      padding: 0
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+      font-weight: 600
+    }
+
+    .cta {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06)
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1200px;
+      margin: 28px auto 18px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      padding: 20px
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.85));
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+      backdrop-filter: blur(6px)
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--primary-2)
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    /* Slider */
+    .slider {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 320px
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(.2, .9, .2, 1);
+      height: 100%
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      color: white
+    }
+
+    .slide .caption {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.45));
+      padding: 12px;
+      border-radius: 10px
+    }
+
+    .slider .controls {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .dotbar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      display: flex;
+      gap: 8px
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer
+    }
+
+    .dot.active {
+      background: var(--accent)
+    }
+
+    /* Booking form (right) */
+    .mini-book {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+      padding: 18px;
+      border-radius: 12px
+    }
+
+    .mini-book h3 {
+      margin: 0 0 10px 0;
+      color: var(--primary-2)
+    }
+
+    .row {
+      display: flex;
+      gap: 10px
+    }
+
+    .row .col {
+      flex: 1
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e6e9ef
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 18px
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--primary-2)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px
+    }
+
+    .room {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.05);
+      transition: transform .2s
+    }
+
+    .room:hover {
+      transform: translateY(-6px)
+    }
+
+    .room .thumb {
+      height: 160px;
+      background-size: cover;
+      background-position: center
+    }
+
+    .room .content {
+      padding: 14px
+    }
+
+    .room h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--primary-2)
+    }
+
+    .room p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .room .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary-2)
+    }
+
+    .btn-sm {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .feature {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(17, 24, 39, 0.04);
+      min-width: 150px
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px 18px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .modal-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.4)
+    }
+
+    /* Responsive */
+    @media (max-width:980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 12px
+      }
+
+      .hero-card {
+        padding: 18px
+      }
+
+      header {
+        padding: 10px
+      }
+
+      nav ul {
+        display: none
+      }
+    }
+
+    @media (max-width:560px) {
+      .slides {
+        height: 200px
+      }
+
+      .mini-book {
+        margin-top: 12px
+      }
+
+      .room .thumb {
+        height: 120px
+      }
+    }
+
+    /* small utilities */
+    .muted {
+      color: var(--muted)
+    }
+
+    .center {
+      text-align: center
+    }
+
+
+
+    /* ========== Enhanced Footer ========== */
+    .footer {
+      background: linear-gradient(90deg, var(--primary-1), var(--primary-2));
+      color: white;
+      padding: 40px 18px 20px;
+      margin-top: 40px;
+      box-shadow: 0 -6px 20px rgba(17, 24, 39, 0.15);
+      animation: fadeUp 0.8s ease;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff8ec, #ffd9a8);
+      color: var(--primary-2);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .footer-brand .hotel-name {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .footer-brand .tagline {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-contact {
+      font-size: 14px;
+    }
+
+    .footer-contact .socials {
+      margin-top: 8px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-contact .socials a {
+      text-decoration: none;
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    .footer-contact .socials a:hover {
+      transform: scale(1.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 12px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width:700px) {
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-brand {
+        justify-content: center;
+      }
+    }
+</style>
+
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">PH</div>
+        <div>
+          <div style="font-size:15px">PH Hotel</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.9)">Make memories, one stay at a time</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="cta" id="viewBookingsBtn">My Bookings</button>
+        <button class="btn-primary" id="openBookingBtn">Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="slider" aria-hidden="false">
+          <div class="slides" id="slides">
+            <div class="slide"
+              style="background-image:url('https://images.unsplash.com/photo-1501117716987-c8e9a86f6e2e?auto=format&fit=crop&w=1400&q=60')">
+              <div class="caption">
+                <h3>Seaside Luxury</h3>
+                <div>Wake to ocean views & sunset dinners</div>
+              </div>
+            </div>
+            <div class="slide"
+              style="background-image:url('https://images.unsplash.com/photo-1560185008-5b4b4b3f8a61?auto=format&fit=crop&w=1400&q=60')">
+              <div class="caption">
+                <h3>Urban Elegance</h3>
+                <div>Central location, premium service</div>
+              </div>
+            </div>
+            <div class="slide"
+              style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=60')">
+              <div class="caption">
+                <h3>Relax & Recharge</h3>
+                <div>Spa, pool & private dining</div>
+              </div>
+            </div>
+          </div>
+          <div class="dotbar" id="dotbar"></div>
+        </div>
+
+        <div
+          style="margin-top:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <div>
+            <h1>Find your perfect stay</h1>
+            <p class="lead">A beautiful one-page experience showcasing rooms, amenities and a smooth booking flow —
+              built for demos & projects.</p>
+          </div>
+          <div class="features">
+            <div class="feature center">
+              <div style="font-weight:700">Free Wi‑Fi</div>
+              <div class="muted">High-speed internet across property</div>
+            </div>
+            <div class="feature center">
+              <div style="font-weight:700">Refundable</div>
+              <div class="muted">Easy cancellations</div>
+            </div>
+            <div class="feature center">
+              <div style="font-weight:700">24/7 Support</div>
+              <div class="muted">We’re here to help</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="mini-book hero-card">
+        <h3>Quick Book</h3>
+        <form id="quickBook">
+          <label for="q-room">Room Type</label>
+          <select id="q-room" required>
+            <option value="">Select room</option>
+            <option value="single" data-price="2000">Single — ₹2,000/night</option>
+            <option value="double" data-price="3500">Double — ₹3,500/night</option>
+            <option value="luxury" data-price="7000">Luxury — ₹7,000/night</option>
+          </select>
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label>Check-in</label>
+              <input type="date" id="q-in" required />
+            </div>
+            <div class="col">
+              <label>Check-out</label>
+              <input type="date" id="q-out" required />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label>Name</label>
+            <input type="text" id="q-name" placeholder="Your full name" required />
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <button class="btn-primary" type="submit">Reserve</button>
+            <button type="button" class="btn-sm" id="viewPrices">Price Calc</button>
+          </div>
+        </form>
+
+        <div id="pricePreview" style="margin-top:12px;color:var(--muted)"></div>
+      </aside>
+    </div>
+
+    <!-- ROOMS -->
+    <section id="rooms">
+      <div class="section-head">
+        <h2>Our Rooms</h2>
+        <div class="muted">Choose from comfortable to luxury suites</div>
+      </div>
+
+      <div class="cards" id="roomList">
+        <!-- Room cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Amenities -->
+    <section id="amenities">
+      <div class="section-head">
+        <h2>Amenities</h2>
+        <div class="muted">Everything to make your stay unforgettable</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center">
+        <div>
+          <p class="muted">Our hotel offers a modern gym, rooftop pool, in-house spa, complimentary breakfast, airport
+            transfers and curated experiences. Perfect for leisure and business travellers.</p>
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Rooftop infinity pool</li>
+            <li>On-site restaurant & private dining</li>
+            <li>Spa & wellness center</li>
+            <li>Conference rooms & business center</li>
+          </ul>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+          <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 18px rgba(17,24,39,0.04)">
+            <strong>Pool</strong>
+            <div class="muted">Open 6am–9pm</div>
+          </div>
+          <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 18px rgba(17,24,39,0.04)">
+            <strong>Spa</strong>
+            <div class="muted">By appointment</div>
+          </div>
+          <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 18px rgba(17,24,39,0.04)">
+            <strong>Gym</strong>
+            <div class="muted">24/7 access</div>
+          </div>
+          <div style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 18px rgba(17,24,39,0.04)">
+            <strong>Free Breakfast</strong>
+            <div class="muted">7am–10:30am</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact & Location</h2>
+        <div class="muted">Reach us for corporate bookings & events</div>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div
+          style="flex:1;min-width:260px;background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(17,24,39,0.04)">
+          <strong>Address</strong>
+          <div class="muted" style="margin-top:8px">123 BKT Lucknow, Uttar Pradesh, India</div>
+          <div style="margin-top:12px"><strong>Phone</strong>
+            <div class="muted">+91 98765 43210</div>
+          </div>
+          <div style="margin-top:12px"><strong>Email</strong>
+            <div class="muted">hello@paradise.example</div>
+          </div>
+        </div>
+
+        <div style="flex:2;min-width:300px;">
+          <iframe style="width:100%;height:220px;border:0;border-radius:10px;" loading="lazy"
+            src="https://maps.google.com/maps?q=lucknow&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© <strong>Paradise Hotel</strong> — Built with  for your project</div>
+  </footer>
+
+  <!-- Modal (Booking detail) -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 id="modalTitle">Reserve Room</h3>
+        <button id="closeModal" class="btn-sm">Close</button>
+      </div>
+
+      <form id="modalForm" style="margin-top:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label>Full name</label>
+            <input type="text" id="m-name" required />
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" id="m-email" required />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+          <div>
+            <label>Check-in</label>
+            <input type="date" id="m-in" required />
+          </div>
+          <div>
+            <label>Check-out</label>
+            <input type="date" id="m-out" required />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <div class="muted">Total: <span id="m-total">₹0</span></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="downloadReceipt" class="btn-sm">Download</button>
+            <button type="submit" class="btn-primary">Confirm</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="modalMsg" style="margin-top:12px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <!-- Bookings modal (list) -->
+  <div class="modal" id="bookingsModal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3>Your Bookings</h3>
+        <button id="closeBookings" class="btn-sm">Close</button>
+      </div>
+      <div id="bookingsList" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">PH</div>
+        <div>
+          <div class="hotel-name">PH Hotel</div>
+          <div class="tagline">Make memories, one stay at a time</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-contact">
+        <div>📞 +91 9100000000</div>
+        <div> hello@phhotal.example</div>
+        <div class="socials">
+          <a href="#" title="Instagram"></a>
+          <a href="#" title="Facebook"></a>
+          <a href="#" title="Twitter">Twitter</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> <strong>PH Hotel</strong> — Built with  for your project
+    </div>
+  </footer>
+<script>
+/* ========== Data ========== */
+const ROOMS = [
+  { id: 'single', name: 'Single Room', price: 2000, desc: 'Cozy single room with all essentials', img: 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=1200&q=60' },
+  { id: 'double', name: 'Double Room', price: 3500, desc: 'Comfortable double room with balcony', img: 'https://images.unsplash.com/photo-1560067174-8947b1b2a6b2?auto=format&fit=crop&w=1200&q=60' },
+  { id: 'luxury', name: 'Luxury Suite', price: 7000, desc: 'Spacious suite with jacuzzi & lounge', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=60' }
+];
+
+/* ===== Slider ===== */
+const slidesEl = document.getElementById('slides');
+const slides = document.querySelectorAll('.slide');
+const dotbar = document.getElementById('dotbar');
+let idx = 0;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.onclick = () => goto(i);
+  dotbar.appendChild(d);
+});
+if (dotbar.children.length) dotbar.children[0].classList.add('active');
+
+function goto(i) {
+  idx = i;
+  slidesEl.style.transform = `translateX(${-idx * 100}%)`;
+  [...dotbar.children].forEach((d, j) => d.classList.toggle('active', j === idx));
+}
+
+setInterval(() => {
+  idx = (idx + 1) % slides.length;
+  goto(idx);
+}, 4500);
+
+/* ===== Render Rooms ===== */
+const roomList = document.getElementById('roomList');
+ROOMS.forEach(r => {
+  roomList.innerHTML += `
+    <div class="room">
+      <div class="thumb" style="background-image:url('${r.img}')"></div>
+      <div class="content">
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <div class="meta">
+          <div class="price">₹${r.price.toLocaleString()}</div>
+          <button class="btn-sm" data-id="${r.id}">Book</button>
+        </div>
+      </div>
+    </div>`;
+});
+
+/* ===== Utils ===== */
+function nightsBetween(a, b) {
+  const d1 = new Date(a), d2 = new Date(b);
+  return Math.max(0, Math.ceil((d2 - d1) / 86400000));
+}
+
+/* ===== Modal Booking ===== */
+const modal = document.getElementById('modal');
+let selectedRoom = null;
+
+roomList.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  selectedRoom = ROOMS.find(r => r.id === btn.dataset.id);
+  document.getElementById('modalTitle').textContent = `Reserve — ${selectedRoom.name}`;
+  modal.classList.add('open');
+});
+
+document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+
+/* ===== Save Booking ===== */
+function saveBooking(b) {
+  const all = JSON.parse(localStorage.getItem('ph_bookings') || '[]');
+  all.unshift(b);
+  localStorage.setItem('ph_bookings', JSON.stringify(all));
+}
+
+document.getElementById('modalForm').onsubmit = e => {
+  e.preventDefault();
+  
+  const inD = document.getElementById("m-in").value;
+const outD = document.getElementById("m-out").value;
+
+  if (n <= 0) return alert("Invalid dates");
+
+  const booking = {
+    id: "BKG" + Date.now(),
+    room: selectedRoom.name,
+    nights: n,
+    total: n * selectedRoom.price
+  };
+  saveBooking(booking);
+  alert("Booking Confirmed!");
+  modal.classList.remove('open');
+};
+
+/* ===== View Bookings ===== */
+document.getElementById('viewBookingsBtn').onclick = () => {
+  const list = JSON.parse(localStorage.getItem('ph_bookings') || '[]');
+  bookingsList.innerHTML = list.length
+    ? list.map(b => `<div>${b.room} — ₹${b.total}</div>`).join('')
+    : "No bookings yet";
+  bookingsModal.classList.add('open');
+};
+
+document.getElementById('closeBookings').onclick = () =>
+  bookingsModal.classList.remove('open');
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+</body>
+
+</html>

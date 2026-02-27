@@ -1,0 +1,1 @@
+document.getElementsByClassName("heading").innerHTML="hello"

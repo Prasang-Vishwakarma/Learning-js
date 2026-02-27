@@ -1,0 +1,16 @@
+about of computer->
+   Motherboard :-
+                Hold all the memory and connectors that are needed to run the computer.
+                It server as the main cicuit board for the computer.
+cpu:-
+     cpu processor speed is measured  in gigahertz(GHz) and megahertz(MHz)
+                                            /                    \
+                             A billion cycle per second.        A Million cycle per second.   
+
+ HDD (Hard drive disk) :-
+                         A permanent  storage location that is used to store data even when the  computer is
+                         turned off this is where all your filles and software are stored .
+
+Solid State Drive(SSD):-
+                         Non-volatile flash memory that csn be use in place of a hard drive.
+                         ssd are faster and smaller than hhd.                             

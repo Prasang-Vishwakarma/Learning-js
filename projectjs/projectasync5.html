@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimited Color</title>
+</head>
+<body style="background-color: #212121;color: #fff;">
+    <h2>Start should change the background cplor every second </h2>
+    <button id="start" >start</button>
+     <button id="stop" >stop</button>
+
+</body>
+<script>
+
+    const randomColor = function () {
+        const hex="0123456789ABCDEF"; // it is hex value
+        let color = "#"; 
+        for(let i=0 ; i<6 ; i++){
+           color += hex[Math.floor(Math.random() * 16)];
+          }
+        return color;
+    };
+    
+     // start button
+    let intervalId;
+    const startChangingColor= function () {
+        if(intervalId == null){ // agar intervalId hai hi Nhi To
+        intervalId = setInterval(changeBgColor,1000);   // har 1 second me background color change karaiye 
+        }     
+    
+    function changeBgColor(){     
+         document.body.style.backgroundColor = randomColor();
+        }
+    };
+
+    //    stop button
+    const stopChangingColor = function (){
+        clearInterval(intervalId);
+        intervalId = null;  // flashout 
+    };
+
+    document.querySelector('#start').addEventListener('click',startChangingColor);
+     document.querySelector('#stop').addEventListener('click',stopChangingColor);
+
+
+     
+
+</script>
+</html>

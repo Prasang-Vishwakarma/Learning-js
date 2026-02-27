@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Center the form */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #43ec5f, #79e3ce);
+        }
+
+        /* Form styling */
+        form {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* Labels */
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        /* Button container */
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Buttons */
+        button {
+            flex: 1;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Hover effect */
+        button:hover {
+            background-color: #388E3C;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <form>
+        <h2>Number Calculator</h2>
+
+        <label for="no">Enter Number</label>
+        <input type="text" id="no" placeholder="Enter number">
+
+        <label for="re">Result</label>
+        <input type="text" id="re" placeholder="Result will appear here">
+
+        <div class="button-group">
+            <button type="button" onclick="square() ">Square</button>
+            <button type="button" onclick="factorial()">Factorial</button>
+        </div>
+
+    </form>
+
+    <script>
+        function square() {
+            let n = Number(document.getElementById('no').value);
+
+            document.getElementById('re').value = n * n;
+        }
+        function factorial() {
+            let n = Number(document.getElementById('no').value);
+            let fact = 1;
+            for (i = 1; i <= n; i++) {
+                fact=fact*i;
+
+            }
+            document.getElementById('re').value =fact;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

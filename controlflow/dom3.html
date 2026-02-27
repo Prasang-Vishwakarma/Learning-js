@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom 3 </title>
+</head>
+<body style="background-color: #212121; color:#fff;">
+    
+</body>
+<script>
+
+    const div = document.createElement("div");
+    console.log(div); // create new div tag
+    div.className="main" // set class  
+    div.id=Math.round(Math.random() * 10 + 1) //generating random  number 
+    div.setAttribute("title","hello chai aur code") // set title in div 
+    div.style.backgroundColor = "red" // save backround color
+    div.style.padding = "12px" // set padding 
+    // div.innerHTML="chai aur code"   
+    //div.innerText="Mai hu Prasang vishwakarma"
+
+    const addText= document.createTextNode("chai aur code hi ")// set content in div
+    div.appendChild(addText);
+
+    document.body.appendChild(div) // Showing in body
+
+</script>
+</html>

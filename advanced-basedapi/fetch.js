@@ -1,0 +1,2 @@
+// fetch->  A fetch promise  only reject when a network error is encountered (which is usually when user's a permission issue or similar).A fetch()
+//   promise does not reject on http error(404,etc) instead  a then() handler must check the Response. 

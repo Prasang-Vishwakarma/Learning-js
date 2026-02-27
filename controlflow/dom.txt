@@ -1,0 +1,37 @@
+
+//**** Dom selector *******//
+
+ document.getElementById("title").innerHTML="hello"
+ document.getElementById("title").getAttribute(id)
+ document.getElementById("title").setAttribute('class','test')
+
+
+ document.getElementsByClassName("heading")
+
+
+
+// title is id name
+
+title.style.backgroundColor ="green"  
+title.style.padding ="15px"  
+title.style.borderRadius ="5px"  
+title.style.borderRadius="15px"
+
+
+
+// title is id name
+
+title.textContent
+title.innerHTML
+title.innetText
+
+
+// Query selector
+document.querySelector('h2')
+document.querySelectorAll('h2')
+
+// title is id selector
+document.querySelector('#title')
+
+//
+document.querySelector('input[type="password"]')
